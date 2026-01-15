@@ -1,13 +1,26 @@
-window.addEventListener("DOMContentLoaded", function () {
-    let username = sessionStorage.getItem("username");
+let user = {
+    firstName: "Harry",
+    lastName: "Bow",
+    motto: "C'est beau la vie !"
+};
 
-    if (username === null) {
-        username = window.prompt("Veuillez saisir votre nom :");
+document.addEventListener("DOMContentLoaded", function () {
 
-        if (username !== null && username !== "") {
-            sessionStorage.setItem("username", username);
-        }
+    // Vérifie si la donnée "user" existe dans le sessionStorage
+    let storedUser = sessionStorage.getItem("user");
+
+    // Si elle n'existe pas
+    if (storedUser === null) {
+        // Transformer l'objet en JSON
+        let userJSON = JSON.stringify(user);
+
+        // Stocker dans le sessionStorage
+        sessionStorage.setItem("user", userJSON);
     } else {
-        window.alert("Bonjour " + username + " !");
+        // Si elle existe : transformer la string JSON en objet JavaScript
+        let userObject = JSON.parse(storedUser);
+
+        // Afficher l'objet dans la console
+        console.log(userObject);
     }
 });
